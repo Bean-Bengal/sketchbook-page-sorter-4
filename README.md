@@ -1,10 +1,11 @@
 # Sketchbook Page Sorter
 
-Fixed the sorter page so only one sorter is drawn at a time: tiers by default, versus at #versus, with a switch link added after the kit draws.
+Rewrote the sorter with plain JS: nothing is read until DOMContentLoaded, window.BEAN and the hash are guarded. Tier list (tap a drawing, tap a tier) and head-to-head versus ranking, both saved.
 
 **Open it:** https://bean-bengal.github.io/sketchbook-page-sorter-4/
 
 ## Versions
+- **v2** Rewrote the sorter with plain JS: nothing is read until DOMContentLoaded, window.BEAN and the hash are guarded. Tier list (tap a drawing, tap a tier) and head-t
 - **v1** Fixed the sorter page so only one sorter is drawn at a time: tiers by default, versus at #versus, with a switch link added after the kit draws. (broke: when it ran: TypeError: Cannot read properties of undefined (reading 'hash'))
 
 ---
