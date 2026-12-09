@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pin Hole Outlines</title>
+<style>
+@page{size:A4;margin:10mm}
+*{box-sizing:border-box}
+:root{--w:0.15mm}
+body{margin:0;padding:10mm;font-family:sans-serif;color:#000;background:#fff}
+h1{font-size:5mm;margin:0 0 2mm}
+p{font-size:3.5mm;margin:0 0 6mm;max-width:150mm}
+.row{display:flex;flex-wrap:wrap;gap:12mm;align-items:flex-start}
+.item{display:flex;flex-direction:column;align-items:center;width:40mm}
+.c{border:var(--w) solid #000;border-radius:50%;background:#fff;position:relative}
+.c::before,.c::after{content:"";position:absolute;background:#000;left:50%;top:50%;transform:translate(-50%,-50%)}
+.c::before{width:0.1mm;height:3.5mm}
+.c::after{height:0.1mm;width:3.5mm}
+.sq{border:var(--w) solid #000;width:10mm;height:10mm;background:#fff}
+.ruler{width:10mm;height:2mm;margin-top:1mm;background:repeating-linear-gradient(90deg,#000 0,#000 0.15mm,transparent 0.15mm,transparent 1mm);border-bottom:0.15mm solid #000}
+.l{font-size:3.2mm;margin-top:3mm;text-align:center}
+.box{display:flex;flex-direction:column;align-items:center;justify-content:center;height:16mm}
+.bird{width:40mm;height:30mm;display:block}
+.birdbox{height:30mm}
+.screen{font-size:3mm;color:#555}
+.panel{margin:0 0 8mm;padding:3mm;border:1px solid #999;font-size:14px;max-width:150mm}
+.panel button{font-size:14px;padding:6px 10px;margin:2px;cursor:pointer}
+.panel button.on{background:#222;color:#fff}
+.panel label{margin-right:10px;white-space:nowrap}
+.item.off{display:none}
+.lane{margin-top:10mm;font-size:14px}
+.lane h2,.trainer h2{font-size:18px;margin:0 0 4px}
+.lane canvas{display:block;border:1px solid #999;max-width:100%;background:#fff;touch-action:manipulation}
+.lane button{font-size:14px;padding:6px 12px;margin:6px 6px 0 0;cursor:pointer}
+.trainer{margin-top:10mm;font-size:14px;max-width:420px}
+.trainer button{font-size:14px;padding:6px 12px;margin:6px 6px 0 0;cursor:pointer}
+#pad{display:block;width:100%;height:70px;margin-top:8px;font-size:18px;touch-action:manipulation}
+#strip{position:relative;height:34px;border:1px solid #999;margin-top:8px}
+#strip i{position:absolute;top:0;bottom:0;width:2px;background:#000}
+#strip b{position:absolute;left:50%;top:0;bottom:0;width:2px;background:#c00}
+#log{margin-top:8px;max-height:180px;overflow:auto;line-height:1.5}
+@media print{.screen,.panel,.lane,.trainer{display:none}}
+</style></head><body>
+<script data-bean-store>(function(){if(typeof location!=='undefined'&&location&&location.protocol==='about:'&&typeof document!=='undefined'&&document.addEventListener){document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="#"]');if(!a||a.target==='_blank')return;e.preventDefault();try{location.hash=a.getAttribute('href')}catch(x){}},true)}if(typeof window==='undefined')return;try{window.localStorage.getItem('x');return}catch(e){}var d=Object.assign({},window.__BEAN_SAVED||{});function post(){try{parent.postMessage({type:'bean-store',data:d},'*')}catch(e){}}var ls={getItem:function(k){return Object.prototype.hasOwnProperty.call(d,k)?d[k]:null},setItem:function(k,v){d[k]=String(v);post()},removeItem:function(k){delete d[k];post()},clear:function(){d={};post()},key:function(i){return Object.keys(d)[i]||null}};Object.defineProperty(ls,'length',{get:function(){return Object.keys(d).length}});try{Object.defineProperty(window,'localStorage',{value:ls,configurable:true})}catch(e){}})();</script>
+<h1>Pin hole outlines</h1>
+<p>Print at 100%, no fit to page.</p>
+<p class="screen">Not to scale on screen.</p>
+<div class="panel" id="panel">
+<div>Outline: <button data-w="0.15">thin</button><button data-w="0.3">medium</button><button data-w="0.5">thick</button></div>
+<div id="ticks" style="margin-top:6px"></div>
+</div>
+<div class="row" id="row">
+<div class="item"><div class="box"><div class="c" style="width:5.5mm;height:5.5mm"></div></div><div class="l">5.5mm<br>outer sleeve</div></div>
+<div class="item"><div class="box"><div class="c" style="width:2.1mm;height:2.1mm"></div></div><div class="l">2.1mm<br>centre pin hole</div></div>
+<div class="item"><div class="box"><div class="c" style="width:2.5mm;height:2.5mm"></div></div><div class="l">2.5mm<br>centre pin hole</div></div>
+<div class="item"><div class="box"><div class="sq"></div><div class="ruler"></div></div><div class="l">10mm square<br>(ticks every 1mm)</div></div>
+<div class="item"><div class="birdbox"><svg class="bird" viewBox="0 0 40 30" width="40mm" height="30mm" fill="none" stroke="#000" stroke-width="0.15">
+<ellipse cx="18" cy="17" rx="13" ry="9"/>
+<circle cx="31" cy="9" r="5"/>
+<path d="M35.8 8 L40 9.5 L35.6 11"/>
+<path d="M5.5 15 L0.5 12 L4.5 19"/>
+<circle cx="18" cy="17" r="1.25"/>
+<path d="M16 17H20M18 15V19" stroke-width="0.1"/>
+<circle cx="32.5" cy="8" r="0.5"/>
+</svg></div><div class="l">clay bird outline<br>(2.5mm pin hole)</div></div>
+</div>
+<div class="lane">
+<h2>Late Feet</h2>
+<div>Keys D F J K, or tap a lane.</div>
+<canvas id="cv" width="240" height="300"></canvas>
+<button id="go">Start</button><span id="sc">0</span>
+</div>
+<div class="trainer">
+<h2>Beat trainer</h2>
+<div>A click plays at the tempo. Tap space or the pad on each click. Negative is early, positive is late.</div>
+<div>Tempo <input type="range" id="bpm" min="60" max="160" value="100"> <span id="bpmv">100</span> bpm</div>
+<button id="tgo">Start clicks</button><button id="tclr">Clear</button>
+<button id="pad">tap</button>
+<div id="strip"><b></b></div>
+<div id="avg">No taps yet</div>
+<div id="log"></div>
+</div>
+<script>
+(function(){
+  var names=['5.5mm sleeve','2.1mm hole','2.5mm hole','10mm square','clay bird'];
+  var items=document.querySelectorAll('#row .item');
+  var ticks=document.getElementById('ticks');
+  names.forEach(function(n,i){
+    var l=document.createElement('label');
+    var cb=document.createElement('input');cb.type='checkbox';cb.checked=true;
+    cb.onchange=function(){items[i].classList.toggle('off',!cb.checked);};
+    l.appendChild(cb);l.appendChild(document.createTextNode(' '+n));
+    ticks.appendChild(l);
+  });
+  var bs=document.querySelectorAll('#panel button');
+  function setW(w,b){
+    document.documentElement.style.setProperty('--w',w+'mm');
+    document.querySelectorAll('.bird *').forEach(function(e){if(e.getAttribute('stroke-width')!=='0.1')e.setAttribute('stroke-width',w);});
+    for(var i=0;i<bs.length;i++)bs[i].classList.toggle('on',bs[i]===b);
+  }
+  for(var i=0;i<bs.length;i++)bs[i].onclick=function(){setW(this.dataset.w,this);};
+  bs[0].classList.add('on');
+})();
+(function(){
+  function judge(dt){var a=Math.abs(dt);return a<=0.05?'perfect':a<=0.12?'good':'miss';}
+  var cases=[[0,'perfect'],[0.05,'perfect'],[-0.05,'perfect'],[0.06,'good'],[-0.12,'good'],[0.13,'miss'],[-0.2,'miss']];
+  window.__checks=cases.map(function(c){var got=judge(c[0]);return {dt:c[0],want:c[1],got:got,ok:got===c[1]};});
+  window.__checks.forEach(function(r){if(!r.ok)console.error('judge('+r.dt+') gave '+r.got+', wanted '+r.want);});
+  var cv=document.getElementById('cv'),cx=cv.getContext('2d');
+  var W=240,H=300,LW=60,HIT=250,SPEED=160,keys=['d','f','j','k'];
+  var notes=[],t0=0,run=false,score=0,msg='',msgT=0,flash=[0,0,0,0];
+  var sc=document.getElementById('sc');
+  function start(){
+    notes=[];
+    var pat=[0,2,1,3,0,1,2,3,3,1,0,2];
+    for(var i=0;i<36;i++)notes.push({t:2+i*0.5,l:pat[i%12],hit:false,done:false});
+    score=0;msg='';sc.textContent=' 0';t0=performance.now();run=true;
+  }
+  function now(){return (performance.now()-t0)/1000;}
+  function press(l){
+    if(!run)return;
+    flash[l]=0.15;
+    var n=now(),best=null;
+    for(var i=0;i<notes.length;i++){var o=notes[i];
+      if(!o.done&&o.l===l&&Math.abs(o.t-n)<=0.2&&(!best||o.t<best.t))best=o;}
+    if(!best)return;
+    var v=judge(n-best.t);
+    best.done=true;
+    if(v!=='miss'){best.hit=true;score+=v==='perfect'?100:50;}
+    msg=v;msgT=0.6;sc.textContent=' '+score;
+  }
+  document.addEventListener('keydown',function(e){var i=keys.indexOf(e.key.toLowerCase());if(i>=0&&!e.repeat)press(i);});
+  cv.addEventListener('pointerdown',function(e){var r=cv.getBoundingClientRect();press(Math.max(0,Math.min(3,Math.floor((e.clientX-r.left)/r.width*4))));});
+  document.getElementById('go').onclick=start;
+  var last=performance.now();
+  function frame(){
+    var tn=performance.now(),dt=(tn-last)/1000;last=tn;
+    cx.clearRect(0,0,W,H);
+    cx.strokeStyle='#ccc';cx.lineWidth=1;
+    for(var i=1;i<4;i++){cx.beginPath();cx.moveTo(i*LW,0);cx.lineTo(i*LW,H);cx.stroke();}
+    cx.strokeStyle='#000';cx.lineWidth=1;cx.beginPath();cx.moveTo(0,HIT);cx.lineTo(W,HIT);cx.stroke();
+    for(i=0;i<4;i++){
+      cx.lineWidth=flash[i]>0?4:2;flash[i]=Math.max(0,flash[i]-dt);
+      cx.beginPath();cx.arc(i*LW+LW/2,HIT,16,0,7);cx.stroke();
+    }
+    if(run){
+      var n=now();
+      cx.fillStyle='#000';
+      notes.forEach(function(o){
+        if(!o.done&&n-o.t>0.12){o.done=true;msg='miss';msgT=0.6;}
+        if(o.done)return;
+        var y=HIT-(o.t-n)*SPEED;
+        if(y<-20||y>H+20)return;
+        cx.beginPath();cx.arc(o.l*LW+LW/2,y,12,0,7);cx.fill();
+      });
+      if(n>notes[notes.length-1].t+1){run=false;msg='done';msgT=3;}
+    }
+    if(msgT>0){msgT-=dt;cx.fillStyle='#000';cx.font='16px sans-serif';cx.fillText(msg,8,24);}
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+(function(){
+  var ac=null,on=false,bpm=100,startT=0,nextN=0,timer=null,offs=[];
+  var $=function(i){return document.getElementById(i);};
+  var strip=$('strip'),log=$('log'),avg=$('avg');
+  function period(){return 60/bpm;}
+  function click(t,n){
+    var o=ac.createOscillator(),g=ac.createGain();
+    o.frequency.value=n%4===0?1000:700;
+    g.gain.setValueAtTime(0.3,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.05);
+    o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+0.06);
+  }
+  function sched(){
+    while(startT+nextN*period()<ac.currentTime+0.3){click(startT+nextN*period(),nextN);nextN++;}
+  }
+  function tgo(){
+    if(on){on=false;clearInterval(timer);$('tgo').textContent='Start clicks';return;}
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    if(ac.resume)ac.resume();
+    startT=ac.currentTime+0.5;nextN=0;on=true;
+    $('tgo').textContent='Stop';
+    timer=setInterval(sched,50);sched();
+  }
+  function tap(){
+    if(!on||!ac)return;
+    var rel=ac.currentTime-(ac.outputLatency||0)-startT;
+    if(rel<-0.2)return;
+    var p=period(),k=Math.round(rel/p),off=(rel-k*p)*1000;
+    offs.push(off);show(off);
+  }
+  function show(off){
+    var i=document.createElement('i');
+    var x=50+Math.max(-100,Math.min(100,off))/250*100;
+    i.style.left=x+'%';i.style.opacity=0.35+0.65*(1-0);
+    strip.appendChild(i);
+    var d=document.createElement('div');
+    var r=Math.round(off);
+    d.textContent='#'+offs.length+'  '+(Math.abs(r)<10?'on the beat':(r<0?'early ':'late ')+Math.abs(r)+' ms');
+    log.insertBefore(d,log.firstChild);
+    var s=0;offs.forEach(function(v){s+=v;});
+    var m=Math.round(s/offs.length);
+    avg.textContent='Average: '+(m<0?'early ':'late ')+Math.abs(m)+' ms over '+offs.length+' taps';
+  }
+  function clr(){
+    offs=[];log.innerHTML='';avg.textContent='No taps yet';
+    strip.querySelectorAll('i').forEach(function(e){e.remove();});
+  }
+  $('bpm').oninput=function(){
+    bpm=+this.value;$('bpmv').textContent=bpm;
+    if(on&&ac){startT=ac.currentTime+0.2;nextN=0;}
+  };
+  $('tgo').onclick=tgo;$('tclr').onclick=clr;
+  $('pad').addEventListener('pointerdown',function(e){e.preventDefault();tap();});
+  document.addEventListener('keydown',function(e){if(e.code==='Space'&&!e.repeat&&on){e.preventDefault();tap();}});
+})();
+</script>
+</body></html>
