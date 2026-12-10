@@ -26,21 +26,45 @@ ol{padding-left:22px}
 <nav><a id="n1" href="#tiers">Tiers</a><a id="n2" href="#versus">Versus</a> <button id="sortbtn" type="button"></button></nav>
 <div id="app"></div>
 <script>
+function pieceNum(it){
+  if(!it||it.id==null)return Infinity;
+  var n=parseInt(String(it.id).replace(/\D/g,''),10);
+  return isNaN(n)?Infinity:n;
+}
+function dateVal(it){
+  if(!it||!it.date)return NaN;
+  return Date.parse(it.date);
+}
+function sortByNum(list){
+  return list.map(function(x,i){return {x:x,i:i};}).sort(function(a,b){
+    var p=pieceNum(a.x),q=pieceNum(b.x);
+    if(p===q)return a.i-b.i;
+    return p<q?-1:1;
+  }).map(function(o){return o.x;});
+}
+function sortNewest(list){
+  return list.map(function(x,i){return {x:x,i:i};}).sort(function(a,b){
+    var p=dateVal(a.x),q=dateVal(b.x),pn=isNaN(p),qn=isNaN(q);
+    if(pn&&qn)return a.i-b.i;
+    if(pn)return 1;
+    if(qn)return -1;
+    if(p===q)return a.i-b.i;
+    return q-p;
+  }).map(function(o){return o.x;});
+}
 document.addEventListener('DOMContentLoaded',function(){
   var B=window.BEAN||{};
   var raw=Array.isArray(B.drawings)?B.drawings:[];
-  var items=raw.slice(0,24).map(function(d){return {id:String(d.id),title:d.title||('Drawing '+d.id),src:d.src||''};});
-  if(!items.length){['Cat in the beanbag','Chef Horise','The pond','Door with a yellow knob'].forEach(function(t,i){items.push({id:'x'+i,title:t,src:''});});}
+  var items=raw.slice(0,24).map(function(d){return {id:String(d.id),title:d.title||('Drawing '+d.id),src:d.src||'',date:d.date||''};});
+  if(!items.length){['Cat in the beanbag','Chef Horise','The pond','Door with a yellow knob'].forEach(function(t,i){items.push({id:'x'+i,title:t,src:'',date:''});});}
   var original=items.slice();
   var TIERS=['S','A','B','C'];
   var store={};
   try{store=JSON.parse(localStorage.getItem('bean_sorter')||'{}')||{};}catch(e){store={};}
   store.tiers=store.tiers||{};store.wins=store.wins||{};store.sort=store.sort||'new';
   function save(){try{localStorage.setItem('bean_sorter',JSON.stringify(store));}catch(e){}}
-  function num(it){var n=parseInt(String(it.id).replace(/\D/g,''),10);return isNaN(n)?0:n;}
   function applySort(){
-    if(store.sort==='num'){items=original.slice().sort(function(a,b){return num(a)-num(b);});}
-    else items=original.slice();
+    items=store.sort==='num'?sortByNum(original):sortNewest(original);
     document.getElementById('sortbtn').textContent=store.sort==='num'?'Order: piece number':'Order: newest first';
   }
   var sel=null,pair=null;
@@ -58,7 +82,8 @@ document.addEventListener('DOMContentLoaded',function(){
       slot.onclick=function(){if(sel){store.tiers[sel]=t;sel=null;save();tiers();}};
       row.appendChild(slot);app.appendChild(row);
     });
-    app.appendChild(el('p','', sel?'Now tap a tier.':'Tap a drawing, then tap a tier.'));
+    var placed=items.filter(function(i){return store.tiers[i.id];}).length;
+    app.appendChild(el('p','',(sel?'Now tap a tier. ':'Tap a drawing, then tap a tier. ')+placed+' of '+items.length+' placed.'));
     var pool=el('div','pool');
     items.filter(function(i){return !store.tiers[i.id];}).forEach(function(i){var c=card(i,sel===i.id?' sel':'');c.onclick=function(){sel=sel===i.id?null:i.id;tiers();};pool.appendChild(c);});
     pool.onclick=function(e){if(sel&&e.target===pool){delete store.tiers[sel];sel=null;save();tiers();}};
