@@ -1,10 +1,11 @@
 # Sketchbook Page Sorter
 
-Removed the on-load check block and window.__checks completely. Kept the safe sort helpers (piece number with odd or missing ids last, newest first with missing dates last), and added a plain "placed" count under the tiers.
+Cards with no picture now show a coloured block with the first letter, cards and tier letters are bigger, and the versus buttons use the same placeholder.
 
 **Open it:** https://bean-bengal.github.io/sketchbook-page-sorter-4/
 
 ## Versions
+- **v5** Cards with no picture now show a coloured block with the first letter, cards and tier letters are bigger, and the versus buttons use the same placeholder.
 - **v4** Removed the on-load check block and window.__checks completely. Kept the safe sort helpers (piece number with odd or missing ids last, newest first with missing (broke when run: it puts internal self-tests, check banners, or broken-twin t; fixed)
 - **v3** Added a sort button: order drawings by piece number (low to high) or newest first, saved between visits. No check banner on the page.
 - **v2** Rewrote the sorter with plain JS: nothing is read until DOMContentLoaded, window.BEAN and the hash are guarded. Tier list (tap a drawing, tap a tier) and head-t
